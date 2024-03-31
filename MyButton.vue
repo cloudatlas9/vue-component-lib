@@ -1,4 +1,5 @@
-/** `focus:ring-2 focus:ring-${color}-200 dark:focus:ring-${color}-800 focus:outline-none focus:z-10`, */
+/** `focus:ring-2 focus:ring-${color}-200 dark:focus:ring-${color}-800
+focus:outline-none focus:z-10`, */
 <template>
   <button
     type="button"
@@ -6,7 +7,8 @@
     class="inline-flex items-center text-sm text-center font-medium focus:shadow-sm"
     :class="{
       'text-white btn-filled ': filled && !text,
-      'btn-red text-red-600 border-red-200 hover:bg-red-100 hover:border-red-200 focus:bg-red-200': red,
+      'btn-red text-red-600 border-red-200 hover:bg-red-100 hover:border-red-200 focus:bg-red-200':
+        red,
       'btn-main text-neutral-800': !filled && !red && !text && !menu,
       'p-1.5': dense && square,
       'px-3 py-1 ': dense && !square,
@@ -17,7 +19,8 @@
       'justify-center ': !alignLeft,
       'opacity-50 cursor-default pointer-events-none': disabled || loading,
       'opacity-100': !disabled && !loading,
-      'rounded-lg': !flat,
+      'rounded-lg': !flat && !pill,
+      'rounded-full': !flat && pill,
       'w-full': block,
       ' min-w-[104px]': !block && !square,
       'hover:bg-neutral-100 focus:bg-neutral-200 font-normal': menu,
@@ -46,9 +49,19 @@
         v-if="coins"
         class="ml-2 flex items-center rounded-lg py-0.5 px-1 -m-0.5 -mr-3 border-neutral-200/50"
         :class="dense ? 'text-xs' : 'text-sm'"
-        ><svg width="16px" height="16px" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+        ><svg
+          width="16px"
+          height="16px"
+          viewBox="0 0 21 21"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="#000000"
+        >
           <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-          <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g
+            id="SVGRepo_tracerCarrier"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></g>
           <g id="SVGRepo_iconCarrier">
             <g
               fill="none"
@@ -82,47 +95,49 @@
 <script setup lang="ts">
 // import { ref, watchEffect } from "vue";
 
-import MyLoadingIcon from "./MyLoadingIcon.vue";
+import MyLoadingIcon from './MyLoadingIcon.vue'
 
 const props = withDefaults(
   defineProps<{
-    filled?: boolean;
-    dense?: boolean;
-    text?: boolean;
-    menu?: boolean;
-    block?: boolean;
-    square?: boolean;
-    flat?: boolean;
-    alignLeft?: boolean;
-    disabled?: boolean;
-    loading?: boolean;
-    red?: boolean;
-    bold?: boolean;
-    medium?: boolean;
-    coins?: number | string;
+    filled?: boolean
+    dense?: boolean
+    text?: boolean
+    menu?: boolean
+    block?: boolean
+    square?: boolean
+    flat?: boolean
+    pill?: boolean
+    alignLeft?: boolean
+    disabled?: boolean
+    loading?: boolean
+    red?: boolean
+    bold?: boolean
+    medium?: boolean
+    coins?: number | string
   }>(),
   {
     disabled: false,
     red: false,
     block: false,
+    pill: false,
     alignLeft: false,
   },
-);
+)
 
-const emit = defineEmits(["click"]);
+const emit = defineEmits(['click'])
 
 function unfocus(event: any) {
-  const targetRef = event.currentTarget;
+  const targetRef = event.currentTarget
   setTimeout(() => {
-    targetRef.blur();
-  }, 110);
+    targetRef.blur()
+  }, 110)
 }
 
 function handleClick(event: any) {
-  unfocus(event);
+  unfocus(event)
 
   if (!props.loading) {
-    emit("click");
+    emit('click')
   }
 }
 </script>
@@ -132,7 +147,9 @@ function handleClick(event: any) {
   --highlight-light: inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25);
 } */
 .btn-main {
-  box-shadow: inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25),
+  box-shadow:
+    inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1),
+    inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25),
     inset 0px 0px 0px 1px #e0e0e0;
   border: none;
   background-image: linear-gradient(#fefefe, #f9f9f9);
@@ -143,10 +160,15 @@ function handleClick(event: any) {
 }
 
 .btn-filled {
-  box-shadow: inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25),
+  box-shadow:
+    inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1),
+    inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25),
     inset 0px 0px 0px 1px rgba(227, 147, 10, 0.95);
   border: none;
-  background-image: linear-gradient(rgba(245, 158, 11, 0.9), rgba(245, 158, 11, 0.95));
+  background-image: linear-gradient(
+    rgba(245, 158, 11, 0.9),
+    rgba(245, 158, 11, 0.95)
+  );
 }
 .btn-filled:hover {
   background-color: rgba(241, 148, 10, 0.95);
@@ -154,7 +176,9 @@ function handleClick(event: any) {
 }
 
 .btn-red {
-  box-shadow: inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.15), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.3),
+  box-shadow:
+    inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.15),
+    inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.3),
     inset 0px 0px 0px 1px rgb(254 210 210);
   border: none;
   background-image: linear-gradient(rgb(254 242 242), rgb(252, 240, 240));
