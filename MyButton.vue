@@ -32,7 +32,7 @@ focus:outline-none focus:z-10`, */
     @mouseleave="unfocus"
     @click="handleClick"
   >
-    <MyLoadingIcon v-if="loading" :size="dense ? 4 : 5" class="mr-0.5" />
+    <MyLoadingIcon v-if="loading" :size="dense ? 16 : 20" class="mr-0.5" />
     <div
       class="inline-flex w-full items-center"
       :class="{

@@ -46,13 +46,6 @@ watch(
      * Which is for example favorable for handling a click outside, so this doesn't need to be
      * handled by all the components that use this base component. */
     showModal.value = value
-
-    /** Prevent background from scrolling */
-    if (showModal.value) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'auto'
-    }
   },
 )
 
