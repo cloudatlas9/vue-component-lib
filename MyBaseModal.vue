@@ -19,25 +19,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { vOnClickOutside } from '@vueuse/components'
+import { ref, watch } from "vue";
+import { vOnClickOutside } from "@vueuse/components";
 
 const props = withDefaults(
   defineProps<{
-    modelValue: boolean
-    modalClass?: string
-    noCloseOnClickOutside?: boolean
-    width: number | string
+    modelValue: boolean;
+    modalClass?: string;
+    noCloseOnClickOutside?: boolean;
+    width: number | string;
   }>(),
   {
     noCloseOnClickOutside: false,
     width: 600,
   },
-)
+);
 
-const emit = defineEmits(['update:modelValue', 'close'])
+const emit = defineEmits(["update:modelValue", "close"]);
 
-const showModal = ref(false)
+const showModal = ref(false);
 
 watch(
   () => props.modelValue,
@@ -45,14 +45,22 @@ watch(
     /** We need this approach to also be able to close the modal from within this base component.
      * Which is for example favorable for handling a click outside, so this doesn't need to be
      * handled by all the components that use this base component. */
-    showModal.value = value
+    showModal.value = value;
+
+    /** Prevent background from scrolling */
+    if (showModal.value) {
+      document.body.style.overflow = "hidden";
+      document.body.style.paddingRight = "10px";
+    } else {
+      document.body.style.overflow = "auto";
+    }
   },
-)
+);
 
 function closeModal() {
   if (showModal.value && !props.noCloseOnClickOutside) {
-    showModal.value = false
-    emit('update:modelValue', false) // Update parent's v-model variable
+    showModal.value = false;
+    emit("update:modelValue", false); // Update parent's v-model variable
   }
 }
 </script>
