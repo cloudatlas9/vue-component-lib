@@ -37,13 +37,13 @@
       class="absolute top-0 left-0 h-full w-full flex items-center justify-center transition-all duration-500"
       :class="loading ? 'opacity-100' : 'opacity-0'"
     >
-      <MyLoadingIcon v-if="loading" :size="dense ? 16 : 20" />
+      <MyLoadingIcon v-if="loading" no-margin :size="dense ? 16 : 20" />
     </div>
 
     <div
       class="inline-flex w-full items-center transition-all duration-200"
       :class="[
-        loading ? 'opacity-30' : 'opacity-100',
+        loading ? 'opacity-0' : 'opacity-100',
         {
           'justify-center': !alignLeft,
           'justify-start': alignLeft,

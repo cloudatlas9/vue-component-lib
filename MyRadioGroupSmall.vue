@@ -4,13 +4,13 @@
       <span class="flex mt-[2px] -mb-[2px]">{{ label }}</span>
     </label>
     <div
-      class="inline-flex space-x-0.5 bg-neutral-400/10 rounded-lg p-px"
+      class="inline-flex space-x-0.5 bg-neutral-400/10 rounded-xl p-px"
       :class="{ 'pointer-events-none text-neutral-400': disabled, 'text-neutral-500': !disabled }"
     >
       <div
         v-for="(item, index) in options"
         :key="item.label"
-        class="flex items-center rounded-lg border transition-all duration-75"
+        class="flex items-center rounded-xl border transition-all duration-75"
         :class="{
           ' bg-white shadow-my-sm  border-amber-500/30 cursor-default': modelValue === item.value,
           ' cursor-pointer': !disabled && modelValue !== item.value,

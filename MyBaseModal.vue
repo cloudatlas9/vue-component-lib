@@ -30,6 +30,7 @@ const props = withDefaults(
   }>(),
   {
     noCloseOnClickOutside: false,
+    modalClass: "w-[600px]",
     width: 600,
   },
 );
