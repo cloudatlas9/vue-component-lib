@@ -1,18 +1,13 @@
 <template>
   <MyBaseModal
     v-model="showModal"
-    modal-class="min-h-[350px] border border-white border-opacity-30 bg-white bg-opacity-90 backdrop-blur-sm"
+    :modal-class="`min-h-[350px] border border-white border-opacity-30 bg-white bg-opacity-90 backdrop-blur-sm ${modalClass}`"
     :width="width"
     :no-close-on-click-outside="noCloseOnConfirm"
   >
-    <div class="flex flex-col h-full">
-      <div
-        class="flex items-start justify-between px-6 py-5 border-gray-200 dark:border-gray-600"
-      >
-        <h3
-          v-if="title"
-          class="text-lg font-semibold text-gray-700 dark:text-white"
-        >
+    <div class="flex flex-col h-full min-h-[350px]" :class="modalClass">
+      <div class="flex items-start justify-between px-6 py-5 border-gray-200 dark:border-gray-600">
+        <h3 v-if="title" class="text-lg font-semibold text-gray-700 dark:text-white">
           {{ title }}
         </h3>
         <button
@@ -33,11 +28,7 @@
             stroke="currentColor"
             class="w-4 h-4"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
@@ -47,11 +38,8 @@
           <slot></slot>
         </div>
 
-        <div
-          v-if="loading"
-          class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
-        >
-          <MyLoadingIcon size="10" />
+        <div v-if="loading" class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+          <MyLoadingIcon size="40" />
         </div>
       </div>
 
@@ -59,7 +47,7 @@
         v-if="!noButtons"
         class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200 dark:border-gray-600"
       >
-        <MyButton medium :disabled="loading" @click="handleCancel">
+        <MyButton v-if="!noCancelButton" medium :disabled="loading" @click="handleCancel">
           {{ cancelLabel }}
         </MyButton>
 
@@ -72,65 +60,66 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import MyButton from './MyButton.vue'
-import MyBaseModal from './MyBaseModal.vue'
-import MyLoadingIcon from './MyLoadingIcon.vue'
+import { ref, watch } from "vue";
+import MyButton from "./MyButton.vue";
+import MyBaseModal from "./MyBaseModal.vue";
+import MyLoadingIcon from "./MyLoadingIcon.vue";
 
 const props = withDefaults(
   defineProps<{
-    title?: string
-    modelValue: boolean
-    modalClass?: string
-    okLabel?: string
-    cancelLabel?: string
-    noButtons?: boolean
-    noCloseOnConfirm?: boolean
-    loading?: boolean
-    width?: number | string
+    title?: string;
+    modelValue: boolean;
+    modalClass?: string;
+    okLabel?: string;
+    cancelLabel?: string;
+    noButtons?: boolean;
+    noCancelButton?: boolean;
+    noCloseOnConfirm?: boolean;
+    loading?: boolean;
+    width?: number | string;
   }>(),
   {
-    okLabel: 'OK',
-    cancelLabel: 'Cancel',
+    okLabel: "OK",
+    cancelLabel: "Cancel",
     noCloseOnConfirm: false,
-    width: '600',
+    width: "600",
   },
-)
+);
 
-const emit = defineEmits(['update:modelValue', 'ok', 'cancel'])
+const emit = defineEmits(["update:modelValue", "ok", "cancel"]);
 
 /** Use extra state variable again to control the modal's visibility
  * both from within MyBaseModal and MyDialogModal */
-const showModal = ref(props.modelValue)
+const showModal = ref(props.modelValue);
 
 watch(
   () => props.modelValue,
   (newVal) => {
-    showModal.value = newVal // this reflects the parent changes into the local state
+    showModal.value = newVal; // this reflects the parent changes into the local state
   },
-)
+);
 
 watch(
   () => showModal.value,
   (newVal) => {
-    emit('update:modelValue', newVal) // this sends the local changes to the parent
+    emit("update:modelValue", newVal); // this sends the local changes to the parent
   },
-)
+);
 
 function closeModal() {
-  showModal.value = false
-  emit('update:modelValue', false)
+  showModal.value = false;
+  emit("update:modelValue", false);
 }
 
 function handleOk() {
-  emit('ok')
+  emit("ok");
   if (!props.noCloseOnConfirm) {
-    closeModal()
+    closeModal();
   }
 }
 
 function handleCancel() {
-  emit('cancel')
-  closeModal()
+  emit("cancel");
+  closeModal();
 }
 </script>
