@@ -33,7 +33,7 @@
         </button>
       </div>
 
-      <div class="relative p-6 pt-3 h-full flex flex-col text-neutral-600">
+      <div class="relative p-6 pt-3 h-full flex flex-col text-sm text-neutral-600">
         <div class="flex flex-col" :class="loading ? 'opacity-30' : ''">
           <slot></slot>
         </div>
@@ -60,7 +60,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
 import MyButton from "./MyButton.vue";
 import MyBaseModal from "./MyBaseModal.vue";
 import MyLoadingIcon from "./MyLoadingIcon.vue";
@@ -86,29 +85,30 @@ const props = withDefaults(
   },
 );
 
-const emit = defineEmits(["update:modelValue", "ok", "cancel"]);
+const emit = defineEmits(["ok", "cancel"]);
 
 /** Use extra state variable again to control the modal's visibility
  * both from within MyBaseModal and MyDialogModal */
-const showModal = ref(props.modelValue);
+const showModal = defineModel<boolean>({ required: true });
 
-watch(
-  () => props.modelValue,
-  (newVal) => {
-    showModal.value = newVal; // this reflects the parent changes into the local state
-  },
-);
+// watch(
+//   () => props.modelValue,
+//   (newVal) => {
+//     console.log("Dialog modal update internal showModal", newVal);
+//     showModal.value = newVal; // this reflects the parent changes into the local state
+//   },
+// );
 
-watch(
-  () => showModal.value,
-  (newVal) => {
-    emit("update:modelValue", newVal); // this sends the local changes to the parent
-  },
-);
+// watch(
+//   () => showModal.value,
+//   (newVal) => {
+//     console.log("Dialog modal update modeValue", newVal);
+//     emit("update:modelValue", newVal); // this sends the local changes to the parent
+//   },
+// );
 
 function closeModal() {
   showModal.value = false;
-  emit("update:modelValue", false);
 }
 
 function handleOk() {

@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { watch } from "vue";
 import { vOnClickOutside } from "@vueuse/components";
 
 const props = withDefaults(
@@ -37,16 +37,11 @@ const props = withDefaults(
 
 const emit = defineEmits(["update:modelValue", "close"]);
 
-const showModal = ref(false);
+const showModal = defineModel<boolean>({ required: true });
 
 watch(
-  () => props.modelValue,
-  (value) => {
-    /** We need this approach to also be able to close the modal from within this base component.
-     * Which is for example favorable for handling a click outside, so this doesn't need to be
-     * handled by all the components that use this base component. */
-    showModal.value = value;
-
+  () => showModal,
+  () => {
     /** Prevent background from scrolling */
     if (showModal.value) {
       document.body.style.overflow = "hidden";
