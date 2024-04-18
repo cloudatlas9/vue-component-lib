@@ -6,7 +6,7 @@
     :no-close-on-click-outside="noCloseOnConfirm"
   >
     <div class="flex flex-col h-full min-h-[350px]" :class="modalClass">
-      <div class="flex items-start justify-between px-6 py-5 border-gray-200 dark:border-gray-600">
+      <div class="flex items-start justify-between px-6 py-5 border-gray-200">
         <h3 v-if="title" class="text-lg font-semibold text-gray-700 dark:text-white">
           {{ title }}
         </h3>
@@ -44,8 +44,8 @@
       </div>
 
       <div
-        v-if="!noButtons"
-        class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200 dark:border-gray-600"
+        v-if="!noButtons && !$slots.customButtons"
+        class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200"
       >
         <MyButton v-if="!noCancelButton" medium :disabled="loading" @click="handleCancel">
           {{ cancelLabel }}
@@ -54,6 +54,10 @@
         <MyButton medium filled :disabled="loading" @click="handleOk">
           {{ okLabel }}
         </MyButton>
+      </div>
+
+      <div v-else class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200">
+        <slot name="customButtons"></slot>
       </div>
     </div>
   </MyBaseModal>
@@ -67,7 +71,6 @@ import MyLoadingIcon from "./MyLoadingIcon.vue";
 const props = withDefaults(
   defineProps<{
     title?: string;
-    modelValue: boolean;
     modalClass?: string;
     okLabel?: string;
     cancelLabel?: string;
@@ -85,7 +88,7 @@ const props = withDefaults(
   },
 );
 
-const emit = defineEmits(["ok", "cancel"]);
+const emit = defineEmits(["ok", "cancel", "close"]);
 
 /** Use extra state variable again to control the modal's visibility
  * both from within MyBaseModal and MyDialogModal */
@@ -108,6 +111,7 @@ const showModal = defineModel<boolean>({ required: true });
 // );
 
 function closeModal() {
+  emit("close");
   showModal.value = false;
 }
 

@@ -8,7 +8,8 @@
   >
     <div
       v-show="showModal"
-      class="rounded-lg shadow-md mx-auto overflow-hidden min-w-[600px]"
+      class="rounded-lg shadow-md mx-auto overflow-hidden"
+      :style="{ width: `${width}px` }"
       :class="modalClass"
       v-on-click-outside="closeModal"
     >

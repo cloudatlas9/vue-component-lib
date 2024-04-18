@@ -23,7 +23,7 @@
       'w-full': block,
       ' min-w-[104px]': !block && !square && !text && !outlined,
       'hover:bg-neutral-100 focus:bg-neutral-200 font-normal': menu,
-      'text-neutral-800/70 hover:text-neutral-800/90 font-normal': text,
+      'text-neutral-800/70 hover:text-neutral-800/90 font-normal hover:underline': text,
       'text-neutral-800/70 hover:text-neutral-800/90 font-normal border-neutral-400/30 hover:border-neutral-400/50':
         outlined,
       'font-semibold': bold,
