@@ -18,7 +18,7 @@
       'justify-center ': !alignLeft,
       'opacity-50 cursor-default pointer-events-none': disabled || loading,
       'opacity-100': !disabled && !loading,
-      'rounded-lg': !flat && !pill,
+      'rounded-xl': !flat && !pill,
       'rounded-full': !flat && pill,
       'w-full': block,
       ' min-w-[104px]': !block && !square && !text && !outlined,
@@ -57,7 +57,7 @@
 
       <span
         v-if="coins"
-        class="ml-2 flex items-center rounded-lg py-0.5 px-1 -m-0.5 -mr-3 border-neutral-200/50"
+        class="ml-2 flex items-center rounded-xl py-0.5 px-1 -m-0.5 -mr-3 border-neutral-200/50"
         :class="dense ? 'text-xs' : 'text-sm'"
         ><svg width="16px" height="16px" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" fill="#000000">
           <g id="SVGRepo_bgCarrier" stroke-width="0"></g>

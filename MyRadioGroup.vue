@@ -7,7 +7,7 @@
       <div
         v-for="(item, index) in options"
         :key="item.label"
-        class="flex flex-grow basis-0 px-2 py-1.5 border rounded-lg cursor-pointer group hover:opacity-100"
+        class="flex flex-grow basis-0 px-2 py-1.5 border rounded-xl cursor-pointer group hover:opacity-100"
         :class="{
           'border-amber-500/50 shadow-my-sm opacity-90': JSON.stringify(modelValue) === JSON.stringify(item.value),
           'border-neutral-500/50  opacity-70': JSON.stringify(modelValue) !== JSON.stringify(item.value),

@@ -1,21 +1,23 @@
 <template>
-  <div
-    v-if="showModal"
-    class="fixed inset-0 flex items-center justify-center z-50 transition-all duration-300"
-    :style="{
-      'background-color': showModal ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0)',
-    }"
-  >
+  <transition name="fade">
     <div
-      v-show="showModal"
-      class="rounded-lg shadow-md mx-auto overflow-hidden"
-      :style="{ width: `${width}px` }"
-      :class="modalClass"
-      v-on-click-outside="closeModal"
+      v-if="showModal"
+      class="fixed inset-0 flex items-center justify-center z-50 transition-all duration-300"
+      :style="{
+        'background-color': showModal ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0)',
+      }"
     >
-      <slot></slot>
+      <div
+        v-if="showModal"
+        class="rounded-3xl shadow-md mx-auto overflow-hidden transition-all duration-500"
+        :style="{ width: `${width}px` }"
+        :class="[modalClass]"
+        v-on-click-outside="closeModal"
+      >
+        <slot></slot>
+      </div>
     </div>
-  </div>
+  </transition>
 </template>
 
 <script setup lang="ts">
@@ -60,3 +62,14 @@ function closeModal() {
   }
 }
 </script>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

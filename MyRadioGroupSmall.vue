@@ -22,9 +22,13 @@
         }"
         @click="updateSelected(index)"
       >
-        <span class="mr-1"><slot :name="`icon-${index}`" /></span>
-
-        <span>{{ item.label }}</span>
+        <template v-if="$slots[`label-${index}`]">
+          <slot :name="`label-${index}`"></slot>
+        </template>
+        <template v-else>
+          <span class="mr-1"><slot :name="`icon-${index}`" /></span>
+          <span>{{ item.label }}</span>
+        </template>
       </div>
     </div>
   </div>
