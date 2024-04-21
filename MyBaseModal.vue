@@ -9,7 +9,7 @@
     >
       <div
         v-if="showModal"
-        class="rounded-3xl shadow-md mx-auto overflow-hidden transition-all duration-500"
+        class="rounded-2xl shadow-md mx-auto overflow-hidden transition-all duration-500"
         :style="{ width: `${width}px` }"
         :class="[modalClass]"
         v-on-click-outside="closeModal"
