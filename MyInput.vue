@@ -6,14 +6,14 @@
     <div
       class="w-full sm:flex sm:space-x-3 bg-white border rounded-lg dark:bg-slate-900 dark:border-gray-700 dark:shadow-gray-900/[.2] transition-all duration-150 ease-in-out"
       :class="{
-        'px-1 py-[4px] pl-2.5': dense,
-        'p-1.5 pl-2.5': !dense && !large,
-        'p-2 pl-4': large,
+        'px-1 py-[4px] pl-2.5 text-sm': dense,
+        'p-1.5 pl-2.5 text-sm': !dense && !large,
+        'p-2 pl-4 text-base': large,
         'border-amber-500': isFocused,
         'border-red-400': errorText,
         'border-green-400': validated,
       }"
-      :style="{ maxWidth: width ? `${width}` : '100%' }"
+      :style="{ maxWidth: width ? `${width}px` : '100%' }"
     >
       <div class="border-gray-200 sm:flex flex-grow dark:border-gray-700">
         <input
@@ -70,7 +70,7 @@ const props = withDefaults(
   }>(),
   {
     disabled: false,
-    // width: 72,
+    width: 72,
   },
 );
 
