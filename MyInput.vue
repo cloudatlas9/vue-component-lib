@@ -56,7 +56,7 @@ const props = withDefaults(
     dense?: boolean;
     large?: boolean;
     disabled?: boolean;
-    width?: number | string;
+    width?: number | string; // no default! So 100%
     label?: string;
     unit?: string;
     placeholder?: string;
@@ -70,7 +70,6 @@ const props = withDefaults(
   }>(),
   {
     disabled: false,
-    width: 72,
   },
 );
 
