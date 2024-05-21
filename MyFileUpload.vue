@@ -73,8 +73,11 @@
             </svg>
           </div>
           <slot name="icon" />
-          <p class="py-4 px-2 text-sm text-neutral-600 font-bold">
-            Drag your {{ fileType ? fileType + " file" : "files" }} here or click in this area.
+          <p class="py-2 px-2 text-sm text-neutral-600">
+            <b>Drop your {{ fileType ? fileType + " file" : "files" }}</b> or click in this area.
+          </p>
+          <p v-if="maxFileSize" class="px-2 text-xs text-neutral-400">
+            Maximum file size: {{ maxFileSize }} (if yours is too large you can compress it before)
           </p>
           <p
             v-if="errorMessage"
@@ -196,6 +199,7 @@ const props = withDefaults(
     square?: boolean;
     disabled?: boolean;
     loading?: boolean;
+    maxFileSize?: string;
   }>(),
   {
     disabled: false,
