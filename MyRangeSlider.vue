@@ -1,5 +1,5 @@
 <template>
-  <div class="">
+  <div class="" :class="{ 'pointer-events-none opacity-50': disabled }">
     <label v-if="label" for="range-slider" class="flex h-[20px] pl-1 text-2xs text-neutral-400/90 dark:text-white">{{
       label
     }}</label>
@@ -22,17 +22,27 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+
 withDefaults(
   defineProps<{
     label?: string;
     min: string | number;
     max: string | number;
     step?: string | number;
+    disabled?: boolean;
   }>(),
   {
     step: 0,
   },
 );
 
-const inputValue = defineModel<number>({ required: true });
+const modelValue = defineModel<number>({ required: true });
+
+const inputValue = computed({
+  get: () => modelValue.value,
+  set: (val: string | number) => {
+    modelValue.value = Number(val);
+  },
+});
 </script>
