@@ -13,11 +13,13 @@
       <div class="border-gray-200 sm:flex flex-grow dark:border-gray-700">
         <textarea
           v-model="modelValue"
-          class="w-full p-2 text-xs outline-none rounded-xl"
+          class="w-full p-2 outline-none rounded-xl"
+          :class="{ 'text-xs': dense, 'text-sm': !dense }"
           :style="{ height: `${height}px` }"
           @focus="isFocused = true"
           @blur="isFocused = false"
           :maxlength="maxLength ? maxLength : '2000'"
+          :placeholder="placeholder"
         >
         </textarea>
       </div>
@@ -35,6 +37,7 @@ withDefaults(
     label?: string;
     height?: string | number;
     maxLength?: string;
+    placeholder?: string;
   }>(),
   {
     dense: false,
