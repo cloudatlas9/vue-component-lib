@@ -1,23 +1,23 @@
 <!-- TabsComponent.vue -->
 <template>
   <div
-    class="h-[2.5rem] min-h-[2.5rem] flex text-sm font-medium text-center text-gray-500 border-b border-gray-200 dark:text-gray-400 dark:border-gray-700"
+    class="min-h-[2.5rem] flex text-sm font-medium text-center border-b text-gray-500 dark:text-gray-400 dark:border-gray-700"
   >
     <ul class="pt-1 flex flex-wrap">
       <li
         v-for="(tab, index) in tabs"
         :key="index"
-        class="px-6 flex text-center items-center -mb-px border-b cursor-pointer"
+        class="px-6 flex text-center items-center -mb-px cursor-pointer"
         :class="[
           'rounded-t-lg',
           selectedTab === tab
-            ? 'text-amber-600  border-amber-500'
+            ? 'text-amber-600 border-b border-amber-500'
             : '  hover:text-gray-600 hover:border-neutral-300 dark:hover:text-gray-300',
         ]"
         @click.prevent="selectTab(tab)"
       >
         <span class="flex items-center">
-          <slot :name="`icon-${index}`" /> <span>{{ tab }}</span
+          <slot :name="`icon-${index}`" /> <span>{{ noTabsLabels ? "" : tab }}</span
           ><slot :name="`postfix-${index}`"
         /></span>
       </li>
@@ -33,9 +33,11 @@ const props = withDefaults(
   defineProps<{
     modelValue: string;
     tabs: string[];
+    noTabsLabels?: boolean;
   }>(),
   {
     tabs: () => [],
+    noTabsLabels: false,
   },
 );
 
