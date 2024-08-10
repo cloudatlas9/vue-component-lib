@@ -1,9 +1,9 @@
 <template>
   <svg
     aria-hidden="true"
-    class="text-gray-200 animate-spin dark:text-gray-600 fill-amber-500"
+    class="text-gray-200 animate-spin dark:text-gray-600"
     :class="[noMargin ? '' : 'mr-3']"
-    :style="{ width: `${size}px`, height: `${size}px` }"
+    :style="{ width: `${size}px`, height: `${size}px`, fill: color }"
     viewBox="0 0 100 101"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
@@ -22,13 +22,14 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    size?: number | string
-    color?: string
-    noMargin?: boolean
+    size?: number | string;
+    noMargin?: boolean;
+    color?: string;
   }>(),
   {
     size: 16,
     noMargin: false,
+    color: "#f59e0b",
   },
-)
+);
 </script>

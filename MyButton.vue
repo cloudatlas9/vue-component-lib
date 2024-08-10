@@ -29,6 +29,7 @@
       'font-semibold': bold,
       border: !text && !menu,
     }"
+    :style="buttonStyle"
     @mouseup="unfocus"
     @mouseleave="unfocus"
     @click="handleClick"
@@ -93,7 +94,7 @@
 </template>
 
 <script setup lang="ts">
-// import { ref, watchEffect } from "vue";
+import { computed } from "vue";
 
 import MyLoadingIcon from "./MyLoadingIcon.vue";
 
@@ -116,6 +117,7 @@ const props = withDefaults(
     medium?: boolean;
     outlined?: boolean;
     coins?: number | string;
+    color?: string;
   }>(),
   {
     disabled: false,
@@ -123,10 +125,15 @@ const props = withDefaults(
     block: false,
     pill: false,
     alignLeft: false,
+    color: "#f59e0b",
   },
 );
 
 const emit = defineEmits(["click"]);
+
+const buttonStyle = computed(() => ({
+  "--button-color": props.color,
+}));
 
 function unfocus(event: any) {
   const targetRef = event.currentTarget;
@@ -160,13 +167,13 @@ function handleClick(event: any) {
 }
 
 .btn-filled {
-  box-shadow: inset 0px -0.5px 0px 0px rgba(0, 0, 0, 0.1), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.25),
-    inset 0px 0px 0px 1px rgba(239, 155, 10, 0.95);
+  box-shadow: inset 0px -0.9px 0px 0px rgba(0, 0, 0, 0.08), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.85),
+    inset 0px 0px 0px 1px color-mix(in srgb, var(--button-color) 95%, transparent);
   border: none;
-  background-image: linear-gradient(rgba(245, 158, 11, 0.9), rgba(245, 158, 11, 0.95));
+  background-image: linear-gradient(color-mix(in srgb, var(--button-color) 90%, white), var(--button-color));
 }
 .btn-filled:hover {
-  background-color: rgba(241, 148, 10, 0.95);
+  background-color: color-mix(in srgb, var(--button-color) 95%, black);
   background-image: none;
 }
 

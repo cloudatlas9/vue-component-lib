@@ -7,8 +7,9 @@
     <div
       class="w-full sm:flex sm:space-x-3 bg-white border rounded-xl overflow-hidden dark:bg-slate-900 dark:border-gray-700 dark:shadow-gray-900/[.2] transition-all duration-150 ease-in-out"
       :class="{
-        'border-amber-500': isFocused,
+        ' shadow-sm': isFocused,
       }"
+      :style="{ borderColor: isFocused ? color : '' }"
     >
       <div class="border-gray-200 sm:flex flex-grow dark:border-gray-700">
         <textarea
@@ -38,12 +39,14 @@ withDefaults(
     height?: string | number;
     maxLength?: string;
     placeholder?: string;
+    color?: string;
   }>(),
   {
     dense: false,
     disabled: false,
     height: 100,
     maxLength: "",
+    color: "#f59e0b",
   },
 );
 
