@@ -1,17 +1,18 @@
 <template>
-  <div class="relative text-left font-inter" :class="disabled ? 'pointer-events-none opacity-50' : 'opacity-100'">
+  <div class="relative text-left" :class="[`${width}`, disabled ? 'pointer-events-none opacity-50' : 'opacity-100']">
     <label v-if="label" for="my-input" class="pl-1 text-2xs text-neutral-400/90 dark:text-white"
       ><span>{{ label }}</span></label
     >
     <div>
       <button
         type="button"
-        class="inline-flex items-center rounded-md text-sm ring-1 ring-inset ring-gray-300/70 hover:bg-white/70"
+        class="inline-flex items-center rounded-md text-sm ring-1 ring-inset ring-gray-300/70 hover:bg-white/20 hover:ring-gray-300"
         :class="[
           `${width}`,
           {
             'px-3 py-1': dense,
-            'px-3 py-2': !dense,
+            'px-3 py-2': !dense && !medium,
+            'px-3 py-[5px]': medium,
             'text-neutral-700 bg-white/10': !disabled,
             'text-neutral-700/60 bg-white/30': disabled,
           },
@@ -112,6 +113,7 @@ withDefaults(
     optionsLabel?: string;
     filled?: boolean;
     dense?: boolean;
+    medium?: boolean;
     disabled?: boolean;
     width?: number | string;
     label?: string;

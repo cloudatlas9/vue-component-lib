@@ -3,32 +3,35 @@
   <button
     type="button"
     :disabled="disabled || loading"
-    class="relative inline-flex items-center text-center font-medium focus:shadow-sm"
-    :class="{
-      'text-white btn-filled ': filled && !text && !outlined,
-      'btn-red text-red-600 border-red-200 hover:bg-red-100 hover:border-red-200 focus:bg-red-200': red,
-      'btn-main text-neutral-800': !filled && !red && !text && !menu && !outlined,
-      'p-1.5 text-sm': dense && square,
-      'px-3 py-1 text-sm': dense && !square,
-      'px-3 py-0.5 text-sm': narrow && !square,
-      'p-2.5 text-base': !dense && square,
-      'px-5 py-1.5 text-base': !dense && !square && !medium && !narrow && !text,
-      'px-4 py-[5px] text-sm': medium,
-      'pl-2 pr-2 justify-start': alignLeft,
-      'justify-center ': !alignLeft,
-      'opacity-50 cursor-default pointer-events-none': disabled || loading,
-      'opacity-100': !disabled && !loading,
-      'rounded-lg': !flat && !pill,
-      'rounded-full': !flat && pill,
-      'w-full': block,
-      ' min-w-[104px]': !block && !square && !text && !outlined,
-      'hover:bg-neutral-100 focus:bg-neutral-200 font-normal': menu,
-      'text-neutral-800/70 hover:text-neutral-800/90 font-normal hover:underline': text,
-      'text-neutral-800/70 hover:text-neutral-800/90 font-normal border-neutral-400/30 hover:border-neutral-400/50':
-        outlined,
-      'font-semibold': bold,
-      border: !text && !menu,
-    }"
+    class="relative inline-flex items-center text-center focus:shadow-sm"
+    :class="[
+      {
+        'text-white btn-filled ': filled && !text && !outlined,
+        'btn-red text-red-600 border-red-200 hover:bg-red-100 hover:border-red-200 focus:bg-red-200': red,
+        'btn-main text-neutral-800': !filled && !red && !text && !menu && !outlined,
+        'p-1.5 text-sm': dense && square,
+        'px-3 py-1 text-sm': dense && !square,
+        'px-3 py-0.5 text-sm': narrow && !square,
+        'p-2.5 text-base': !dense && square,
+        'px-5 py-1.5 text-base': !dense && !square && !medium && !narrow && !text,
+        'px-5 py-[6px] text-sm': medium,
+        'pl-2 pr-2 justify-start': alignLeft,
+        'justify-center ': !alignLeft,
+        'opacity-50 cursor-default pointer-events-none': disabled || loading,
+        'opacity-100': !disabled && !loading,
+        'rounded-md': !flat && !pill,
+        'rounded-full': !flat && pill,
+        'w-full': block,
+        ' min-w-[160px]': !block && !square && !text && !outlined && !narrow,
+        'hover:bg-neutral-100 focus:bg-neutral-200 font-normal': menu,
+        'text-neutral-800/70 hover:text-neutral-800/90 font-normal hover:underline': text,
+        'text-neutral-800/70 hover:text-neutral-800/90 font-normal border-neutral-400/30 hover:border-neutral-400/50':
+          outlined,
+        'font-semibold': bold,
+        border: !text && !menu,
+      },
+      customClass,
+    ]"
     :style="buttonStyle"
     @mouseup="unfocus"
     @mouseleave="unfocus"
@@ -118,6 +121,7 @@ const props = withDefaults(
     outlined?: boolean;
     coins?: number | string;
     color?: string;
+    customClass?: string;
   }>(),
   {
     disabled: false,
@@ -167,10 +171,13 @@ function handleClick(event: any) {
 }
 
 .btn-filled {
-  box-shadow: inset 0px -0.9px 0px 0px rgba(0, 0, 0, 0.08), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.85),
+  box-shadow: inset 0px -0.9px 0px 0px rgba(0, 0, 0, 0.08), inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.35),
     inset 0px 0px 0px 1px color-mix(in srgb, var(--button-color) 95%, transparent);
   border: none;
-  background-image: linear-gradient(color-mix(in srgb, var(--button-color) 90%, white), var(--button-color));
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--button-color) 90%, rgba(255, 255, 255, 0.2)),
+    var(--button-color)
+  );
 }
 .btn-filled:hover {
   background-color: color-mix(in srgb, var(--button-color) 95%, black);

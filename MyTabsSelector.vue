@@ -7,14 +7,21 @@
       <li
         v-for="(tab, index) in tabs"
         :key="index"
-        class="px-6 flex text-center items-center -mb-px cursor-pointer"
+        class="px-6 flex text-center items-center -mb-px"
         :class="[
           'rounded-t-lg',
-          selectedTab === tab
-            ? 'text-amber-600 border-b border-amber-500'
-            : '  hover:text-gray-600 hover:border-neutral-300 dark:hover:text-gray-300',
+          selectedTab === tab ? 'border-b' : 'hover:text-gray-600 hover:border-neutral-300 dark:hover:text-gray-300',
+          disabledTabs.includes(tab) ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
         ]"
-        @click.prevent="selectTab(tab)"
+        :style="
+          selectedTab === tab
+            ? {
+                color: color,
+                borderColor: color,
+              }
+            : {}
+        "
+        @click.prevent="!disabledTabs.includes(tab) && selectTab(tab)"
       >
         <span class="flex items-center">
           <slot :name="`icon-${index}`" /> <span>{{ noTabsLabels ? "" : tab }}</span
@@ -34,10 +41,14 @@ const props = withDefaults(
     modelValue: string;
     tabs: string[];
     noTabsLabels?: boolean;
+    color?: string;
+    disabledTabs?: string[];
   }>(),
   {
     tabs: () => [],
     noTabsLabels: false,
+    color: "#f59e0b",
+    disabledTabs: () => [],
   },
 );
 

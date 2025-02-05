@@ -1,9 +1,9 @@
 <template>
   <MyBaseModal
     v-model="showModal"
-    :modal-class="`min-h-[350px] border border-white border-opacity-30 bg-white bg-opacity-90 backdrop-blur-sm ${modalClass}`"
+    :modal-class="`min-h-[350px] border border-white border-opacity-30 bg-[#fafafa] backdrop-blur-sm ${modalClass}`"
     :width="width"
-    :no-close-on-click-outside="noCloseOnConfirm"
+    :no-close-on-click-outside="noCloseOnConfirm || noCloseOnClickOutside"
   >
     <div class="flex flex-col h-full min-h-[350px]" :class="modalClass">
       <div class="flex items-start justify-between px-6 py-5 border-gray-200">
@@ -11,7 +11,7 @@
           {{ title }}
         </h3>
         <button
-          v-if="!noCloseOnConfirm"
+          v-if="!noCloseOnConfirm && !noCloseButton"
           @click.stop="closeModal"
           :class="[
             'rounded-full  text-sm w-6 h-6 ml-auto inline-flex justify-center items-center',
@@ -45,18 +45,19 @@
 
       <div
         v-if="!noButtons && !$slots.customButtons"
-        class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200"
+        class="flex justify-end mt-auto py-5 px-6 space-x-2 border-gray-200"
+        :class="!noCancelButton ? 'justify-end' : 'justify-center'"
       >
-        <MyButton v-if="!noCancelButton" medium :disabled="loading" @click="handleCancel">
+        <MyButton v-if="!noCancelButton" dense :disabled="loading" :color="color" @click="handleCancel">
           {{ cancelLabel }}
         </MyButton>
 
-        <MyButton medium filled :disabled="loading" @click="handleOk">
+        <MyButton filled dense :disabled="loading" :color="color" @click="handleOk">
           {{ okLabel }}
         </MyButton>
       </div>
 
-      <div v-else class="flex justify-end mt-auto p-6 space-x-2 border-t border-gray-200">
+      <div v-if="$slots.customButtons" class="flex justify-end mt-auto py-5 px-6 space-x-2 border-gray-200">
         <slot name="customButtons"></slot>
       </div>
     </div>
@@ -77,13 +78,19 @@ const props = withDefaults(
     noButtons?: boolean;
     noCancelButton?: boolean;
     noCloseOnConfirm?: boolean;
+    noCloseOnClickOutside?: boolean;
+    noCloseButton?: boolean;
     loading?: boolean;
     width?: number | string;
+    color?: string;
+    language?: string;
   }>(),
   {
     okLabel: "OK",
     cancelLabel: "Cancel",
     noCloseOnConfirm: false,
+    noCloseOnClickOutside: false,
+    noCloseButton: false,
     width: "600",
   },
 );
