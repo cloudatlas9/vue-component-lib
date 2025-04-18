@@ -2,7 +2,6 @@
   <MyBaseModal
     v-model="showModal"
     :modal-class="`min-h-[350px] border border-white border-opacity-30 bg-[#fafafa] backdrop-blur-sm ${modalClass}`"
-    :width="width"
     :no-close-on-click-outside="noCloseOnConfirm || noCloseOnClickOutside"
   >
     <div class="flex flex-col h-full min-h-[350px]" :class="modalClass">
@@ -68,6 +67,7 @@
 import MyButton from "./MyButton.vue";
 import MyBaseModal from "./MyBaseModal.vue";
 import MyLoadingIcon from "./MyLoadingIcon.vue";
+import { onMounted, onUnmounted } from "vue";
 
 const props = withDefaults(
   defineProps<{
@@ -81,7 +81,6 @@ const props = withDefaults(
     noCloseOnClickOutside?: boolean;
     noCloseButton?: boolean;
     loading?: boolean;
-    width?: number | string;
     color?: string;
     language?: string;
   }>(),
@@ -91,7 +90,7 @@ const props = withDefaults(
     noCloseOnConfirm: false,
     noCloseOnClickOutside: false,
     noCloseButton: false,
-    width: "600",
+    modalClass: "w-[600px]",
   },
 );
 
@@ -100,22 +99,6 @@ const emit = defineEmits(["ok", "cancel", "close"]);
 /** Use extra state variable again to control the modal's visibility
  * both from within MyBaseModal and MyDialogModal */
 const showModal = defineModel<boolean>({ required: true });
-
-// watch(
-//   () => props.modelValue,
-//   (newVal) => {
-//     console.log("Dialog modal update internal showModal", newVal);
-//     showModal.value = newVal; // this reflects the parent changes into the local state
-//   },
-// );
-
-// watch(
-//   () => showModal.value,
-//   (newVal) => {
-//     console.log("Dialog modal update modeValue", newVal);
-//     emit("update:modelValue", newVal); // this sends the local changes to the parent
-//   },
-// );
 
 function closeModal() {
   emit("close");
@@ -133,4 +116,19 @@ function handleCancel() {
   emit("cancel");
   closeModal();
 }
+
+/** Handle ESC key press to close modal */
+function handleKeyDown(event: KeyboardEvent) {
+  if (event.key === "Escape" && !props.noCloseOnClickOutside) {
+    closeModal();
+  }
+}
+
+onMounted(() => {
+  document.addEventListener("keydown", handleKeyDown);
+});
+
+onUnmounted(() => {
+  document.removeEventListener("keydown", handleKeyDown);
+});
 </script>

@@ -9,8 +9,7 @@
     >
       <div
         v-if="showModal"
-        class="rounded-xl shadow-md mx-auto overflow-hidden transition-all duration-500"
-        :style="{ width: `${width}px` }"
+        class="rounded-2xl shadow-md mx-auto overflow-hidden transition-all duration-500"
         :class="[modalClass]"
         v-on-click-outside="closeModal"
       >
@@ -29,12 +28,10 @@ const props = withDefaults(
     modelValue: boolean;
     modalClass?: string;
     noCloseOnClickOutside?: boolean;
-    width: number | string;
   }>(),
   {
     noCloseOnClickOutside: false,
     modalClass: "w-[600px]",
-    width: 600,
   },
 );
 

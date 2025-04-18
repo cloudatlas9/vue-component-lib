@@ -1,16 +1,16 @@
 <template>
-  <div class="">
+  <div class="select-none">
     <label v-if="label" for="my-input" class="flex h-[20px] pl-1 text-2xs text-neutral-400/90 dark:text-white">
       <span class="flex mt-[2px] -mb-[2px]">{{ label }}</span>
     </label>
     <div
-      class="inline-flex space-x-0.5 bg-neutral-400/10 rounded-lg p-px"
-      :class="{ 'pointer-events-none text-neutral-400': disabled, 'text-neutral-500': !disabled }"
+      class="inline-flex space-x-0.5 bg-neutral-400/10 rounded-md p-px"
+      :class="{ 'pointer-events-none opacity-50': disabled, 'text-neutral-500': !disabled }"
     >
       <div
         v-for="(item, index) in options"
         :key="item.label"
-        class="flex items-center rounded-lg border transition-all duration-75"
+        class="flex items-center rounded-md border transition-all duration-75"
         :class="{
           ' bg-white shadow-my-sm cursor-default': modelValue === item.value,
           ' cursor-pointer': !disabled && modelValue !== item.value,
@@ -18,7 +18,7 @@
             modelValue !== item.value,
           ' px-3 py-1': dense && !tiny,
           ' px-2 py-1': tiny && !dense,
-          ' px-4 py-2.5': !dense && !tiny,
+          ' px-3 py-[7px]': !dense && !tiny,
         }"
         :style="{
           borderColor: modelValue === item.value ? color : 'transparent',
