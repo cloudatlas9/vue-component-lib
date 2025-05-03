@@ -5,7 +5,7 @@
     :no-close-on-click-outside="noCloseOnConfirm || noCloseOnClickOutside"
   >
     <div class="flex flex-col h-full min-h-[350px]" :class="modalClass">
-      <div class="flex items-start justify-between px-6 py-5 border-gray-200">
+      <div class="flex items-start justify-between px-6 py-5 border-gray-200 flex-shrink-0">
         <h3 v-if="title" class="text-lg font-semibold text-gray-700 dark:text-white">
           {{ title }}
         </h3>
@@ -32,8 +32,8 @@
         </button>
       </div>
 
-      <div class="relative p-6 pt-3 h-full flex flex-col text-sm text-neutral-600">
-        <div class="flex flex-col" :class="loading ? 'opacity-30' : ''">
+      <div class="relative p-6 pt-3 flex-grow min-h-0 flex flex-col text-sm text-neutral-600">
+        <div class="flex flex-col flex-grow min-h-0" :class="loading ? 'opacity-30' : ''">
           <slot></slot>
         </div>
 
@@ -44,7 +44,7 @@
 
       <div
         v-if="!noButtons && !$slots.customButtons"
-        class="flex justify-end mt-auto py-5 px-6 space-x-2 border-gray-200"
+        class="flex justify-end py-5 px-6 space-x-2 border-gray-200 flex-shrink-0"
         :class="!noCancelButton ? 'justify-end' : 'justify-center'"
       >
         <MyButton v-if="!noCancelButton" dense :disabled="loading" :color="color" @click="handleCancel">
@@ -56,7 +56,7 @@
         </MyButton>
       </div>
 
-      <div v-if="$slots.customButtons" class="flex justify-end mt-auto py-5 px-6 space-x-2 border-gray-200">
+      <div v-if="$slots.customButtons" class="flex justify-end py-5 px-6 space-x-2 border-gray-200 flex-shrink-0">
         <slot name="customButtons"></slot>
       </div>
     </div>

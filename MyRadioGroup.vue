@@ -7,12 +7,13 @@
       <div
         v-for="(item, index) in options"
         :key="item.label"
-        class="flex flex-grow basis-0 px-2 py-1.5 border rounded-xl cursor-pointer group hover:opacity-100"
+        class="flex flex-grow basis-0 px-2 py-1.5 border rounded-lg cursor-pointer group hover:opacity-100"
         :class="{
-          'border-amber-500/50 shadow-my-sm opacity-90': JSON.stringify(modelValue) === JSON.stringify(item.value),
+          'shadow-my-sm opacity-90': JSON.stringify(modelValue) === JSON.stringify(item.value),
           'border-neutral-500/50  opacity-70': JSON.stringify(modelValue) !== JSON.stringify(item.value),
           'border-neutral-500/20 pointer-events-none': 'disabled' in item && item.disabled == true,
         }"
+        :style="JSON.stringify(modelValue) === JSON.stringify(item.value) ? { borderColor: color + '80' } : {}"
         @click="updateValue(item.value)"
       >
         <div class="flex items-center h-5">
@@ -21,17 +22,14 @@
           <div
             class="w-4 h-4 flex rounded-full border"
             :class="{
-              'border-amber-500  ': JSON.stringify(modelValue) === JSON.stringify(item.value),
               'border-neutral-500': JSON.stringify(modelValue) !== JSON.stringify(item.value) && !item.disabled,
               'border-neutral-300': 'disabled' in item && item.disabled,
             }"
+            :style="JSON.stringify(modelValue) === JSON.stringify(item.value) ? { borderColor: color } : {}"
           >
             <div
               class="w-2.5 h-2.5 m-auto rounded-full"
-              :class="{
-                'bg-amber-500': JSON.stringify(modelValue) === JSON.stringify(item.value),
-                'bg-transparent': JSON.stringify(modelValue) !== JSON.stringify(item.value),
-              }"
+              :style="JSON.stringify(modelValue) === JSON.stringify(item.value) ? { backgroundColor: color } : {}"
             ></div>
           </div>
         </div>
@@ -42,26 +40,23 @@
               for="export-to-file"
               class="font-medium dark:text-gray-300 leading-4 mt-0.5"
               :class="{
-                'text-amber-500': JSON.stringify(modelValue) === JSON.stringify(item.value),
                 'text-neutral-800': JSON.stringify(modelValue) !== JSON.stringify(item.value) && !item.disabled,
                 'text-neutral-400': 'disabled' in item && item.disabled,
               }"
+              :style="JSON.stringify(modelValue) === JSON.stringify(item.value) ? { color: color } : {}"
               >{{ item.label }}</label
-            >
-            <span
-              v-if="'disabled' in item && item.disabled == true"
-              class="absolute -top-4 right-0 flex items-center text-xs text-[10px] bg-amber-100 border-amber-200 text-neutral-400 border rounded-md px-1 py-0"
-              >Coming soon</span
             >
           </div>
 
           <div
             class="flex flex-col h-full mt-px text-[11px] text-neutral-400 dark:text-gray-300 leading-[1.1]"
             :class="{
-              'text-neutral-450': JSON.stringify(modelValue) === JSON.stringify(item.value),
               'text-neutral-500': JSON.stringify(modelValue) !== JSON.stringify(item.value),
               'text-neutral-300': 'disabled' in item && item.disabled == true,
             }"
+            :style="
+              JSON.stringify(modelValue) === JSON.stringify(item.value) ? { color: 'rgba(107, 114, 128, 0.8)' } : {}
+            "
           >
             {{ item.description }}
 
@@ -79,9 +74,11 @@ withDefaults(
     options: readonly { label: string; value: typeof modelValue.value; description?: string; disabled?: boolean }[];
     label?: string;
     disabled?: boolean;
+    color?: string;
   }>(),
   {
     disabled: false,
+    color: "#f59e0b" /** Default amber color */,
   },
 );
 
